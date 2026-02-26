@@ -1,0 +1,150 @@
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Nunito", sans-serif;
+    background-color: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .hex-clip {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  .hex-border {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  .btn-primary {
+    @apply bg-brand-orange hover:bg-brand-orange-dark text-white font-heading font-semibold tracking-wider uppercase px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(249,115,22,0.5)];
+  }
+
+  .btn-whatsapp {
+    @apply bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-semibold tracking-wider uppercase px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(37,211,102,0.5)];
+  }
+
+  .btn-web {
+    @apply bg-brand-green hover:bg-brand-green-dark text-white font-heading font-semibold tracking-wider uppercase px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(22,163,74,0.5)];
+  }
+
+  .section-title {
+    @apply font-display text-5xl md:text-7xl text-white tracking-wider;
+  }
+
+  .section-subtitle {
+    @apply font-script text-2xl text-brand-orange;
+  }
+
+  .card-dark {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:border-brand-orange/40 transition-all duration-300;
+  }
+
+  .nav-link {
+    @apply font-heading font-medium tracking-wider uppercase text-sm text-gray-300 hover:text-brand-orange transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-orange after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.3);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-orange via-brand-orange-light to-yellow-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111;
+}
+::-webkit-scrollbar-thumb {
+  background: #f97316;
+  border-radius: 3px;
+}
+
+/* Animation delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+@keyframes rally-dust {
+  0% {
+    transform: translateX(-100%) rotate(-5deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(200%) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+.animate-rally-dust {
+  animation: rally-dust 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(249, 115, 22, 0.3),
+    transparent
+  );
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
